@@ -1,0 +1,940 @@
+/* =========================================================
+   DESIGN TOKENS
+   ========================================================= */
+
+:root {
+  /* Main game colors */
+  --color-background-start: #e8f4f1;
+  --color-background-end: #d3ebe5;
+
+  /* Brand colors */
+  --color-teal: #3a8d8a;
+  --color-teal-dark: #24615f;
+
+  /* Mole colors */
+  --color-mole: #7a5138;
+  --color-mole-dark: #4a3024;
+  --color-mole-light: #a87552;
+
+  /* Hammer / action colors */
+  --color-orange: #f2a65a;
+
+  /* Button colors */
+  --color-coral: #e76f51;
+  --color-coral-dark: #b94f39;
+
+  /* General colors */
+  --color-white: #ffffff;
+  --color-soft-white: #fbfdfc;
+  --color-soft-gray: #edf3f1;
+  --color-brown: #79543d;
+  --color-brown-dark: #4a3024;
+
+  /* Shadows */
+  --shadow-soft: 0 8px 0 rgba(36, 97, 95, 0.18);
+  --shadow-card: 0 6px 0 rgba(36, 97, 95, 0.15);
+
+  /* Border radius */
+  --radius-large: 28px;
+  --radius-medium: 18px;
+  --radius-small: 14px;
+}
+
+/* =========================================================
+   GLOBAL
+   ========================================================= */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+
+  font-family: Arial, Helvetica, sans-serif;
+  color: var(--color-brown-dark);
+}
+
+/* =========================================================
+   MAIN GAME CONTAINER
+   ========================================================= */
+
+.game {
+  min-height: 100vh;
+  padding: 40px 20px 50px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  background: linear-gradient(
+    180deg,
+    var(--color-background-start) 0%,
+    var(--color-background-end) 100%
+  );
+}
+
+/* =========================================================
+   HEADER
+   ========================================================= */
+
+.game-header {
+  margin-bottom: 24px;
+
+  text-align: center;
+}
+
+.game-title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.game-title h1 {
+  margin: 0;
+
+  color: var(--color-brown-dark);
+
+  font-size: clamp(32px, 5vw, 44px);
+  font-weight: 900;
+  letter-spacing: -1.5px;
+}
+
+.title-icon {
+  width: 48px;
+  height: 48px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: var(--color-white);
+  background: var(--color-teal);
+
+  border-radius: 50%;
+
+  box-shadow: 0 5px 0 var(--color-teal-dark);
+}
+
+.game-header p {
+  margin: 10px 0 0;
+
+  color: var(--color-brown);
+
+  font-size: 16px;
+  font-weight: 600;
+}
+
+/* =========================================================
+   GAME INFORMATION
+   ========================================================= */
+
+.game-info {
+  width: min(100%, 550px);
+
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+
+  margin-bottom: 22px;
+}
+
+.info-card {
+  min-height: 94px;
+  padding: 15px 18px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  background: var(--color-soft-white);
+
+  border: 3px solid var(--color-teal-dark);
+  border-radius: var(--radius-medium);
+
+  box-shadow: var(--shadow-card);
+}
+
+.info-label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+
+  color: var(--color-teal-dark);
+
+  font-size: 13px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.info-label svg {
+  flex-shrink: 0;
+}
+
+.info-card strong {
+  display: flex;
+  align-items: baseline;
+  gap: 3px;
+
+  margin-top: 4px;
+
+  color: var(--color-brown-dark);
+
+  font-size: 32px;
+  line-height: 1;
+  font-weight: 900;
+}
+
+.info-card strong small {
+  font-size: 14px;
+  font-weight: 800;
+}
+
+/* =========================================================
+   GAME BOARD
+   ========================================================= */
+
+.game-board {
+  width: min(90vw, 550px);
+  aspect-ratio: 1;
+
+  padding: 26px;
+
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+
+  background: linear-gradient(160deg, #65c9a5 0%, #3aab91 55%, #2d8d78 100%);
+
+  border: 5px solid var(--color-teal-dark);
+  border-radius: var(--radius-large);
+
+  box-shadow:
+    0 9px 0 #1d4e4c,
+    0 14px 24px rgba(36, 97, 95, 0.18);
+}
+
+/* =========================================================
+   HOLES
+   ========================================================= */
+
+.hole {
+  position: relative;
+
+  min-width: 0;
+  min-height: 0;
+  aspect-ratio: 1;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #211c1a;
+
+  border: 6px solid var(--color-mole);
+  border-radius: 50%;
+
+  box-shadow:
+    inset 0 8px 10px rgba(0, 0, 0, 0.45),
+    inset 0 -5px 5px rgba(0, 0, 0, 0.2);
+
+  cursor:
+    url("/hammer-cursor.svg") 12 12,
+    pointer;
+}
+
+/* =========================================================
+   CUSTOM MOLE
+   ========================================================= */
+
+.mole {
+  position: relative;
+
+  width: 74%;
+  height: 74%;
+
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+
+  animation: mole-pop 0.18s ease-out;
+
+  pointer-events: none;
+}
+
+/* Mole head */
+
+.mole-head {
+  position: relative;
+
+  width: 82%;
+  height: 82%;
+
+  background: var(--color-mole);
+
+  border: 3px solid var(--color-mole-dark);
+  border-radius: 50% 50% 46% 46%;
+
+  box-shadow:
+    inset 0 7px 0 rgba(255, 255, 255, 0.08),
+    inset 0 -9px 0 rgba(0, 0, 0, 0.16);
+}
+
+/* Ears */
+
+.mole-ears {
+  position: absolute;
+
+  top: -8%;
+  left: 50%;
+
+  width: 76%;
+
+  display: flex;
+  justify-content: space-between;
+
+  transform: translateX(-50%);
+}
+
+.mole-ear {
+  width: 24px;
+  height: 24px;
+
+  background: var(--color-mole-light);
+
+  border: 4px solid var(--color-mole-dark);
+  border-radius: 50%;
+}
+
+/* Eyes */
+
+.mole-eyes {
+  position: absolute;
+
+  top: 34%;
+  left: 50%;
+
+  width: 54%;
+
+  display: flex;
+  justify-content: space-between;
+
+  transform: translateX(-50%);
+}
+
+.mole-eyes span {
+  width: 9px;
+  height: 9px;
+
+  background: #171312;
+
+  border-radius: 50%;
+
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+/* Nose */
+
+.mole-nose {
+  position: absolute;
+
+  left: 50%;
+  bottom: 27%;
+
+  width: 19px;
+  height: 14px;
+
+  background: #d47b75;
+
+  border: 2px solid #a65b58;
+  border-radius: 50%;
+
+  transform: translateX(-50%);
+}
+
+/* Teeth */
+
+.mole-teeth {
+  position: absolute;
+
+  left: 50%;
+  bottom: 10%;
+
+  display: flex;
+  gap: 3px;
+
+  transform: translateX(-50%);
+}
+
+.mole-teeth span {
+  width: 8px;
+  height: 13px;
+
+  background: var(--color-white);
+
+  border: 1px solid #ddd;
+  border-radius: 2px;
+}
+
+/* Mole entrance animation */
+
+@keyframes mole-pop {
+  from {
+    transform: translateY(18px) scale(0.7);
+    opacity: 0;
+  }
+
+  70% {
+    transform: translateY(-2px) scale(1.03);
+  }
+
+  to {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+
+/* =========================================================
+   GAME CONTROLS
+   ========================================================= */
+
+.game-controls {
+  width: min(90vw, 550px);
+
+  display: flex;
+  gap: 12px;
+
+  margin-top: 28px;
+}
+
+/* Shared button styling */
+
+.start-button,
+.pause-button,
+.stop-button,
+.close-button {
+  min-height: 58px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+
+  border: none;
+  border-radius: var(--radius-small);
+
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 900;
+  letter-spacing: 0.2px;
+
+  cursor: pointer;
+
+  transition:
+    transform 0.12s ease,
+    box-shadow 0.12s ease,
+    filter 0.12s ease;
+}
+
+/* Start button */
+
+.start-button {
+  width: 100%;
+
+  color: var(--color-white);
+  background: var(--color-coral);
+
+  box-shadow: 0 6px 0 var(--color-coral-dark);
+}
+
+.start-button:hover {
+  transform: translateY(-2px);
+
+  filter: brightness(1.03);
+
+  box-shadow: 0 8px 0 var(--color-coral-dark);
+}
+
+.start-button:active {
+  transform: translateY(4px);
+
+  box-shadow: 0 2px 0 var(--color-coral-dark);
+}
+
+/* Pause button */
+
+.pause-button {
+  flex: 1;
+
+  color: var(--color-brown-dark);
+  background: var(--color-orange);
+
+  box-shadow: 0 6px 0 #c77c32;
+}
+
+.pause-button:hover {
+  transform: translateY(-2px);
+
+  box-shadow: 0 8px 0 #d49d28;
+}
+
+.pause-button:active {
+  transform: translateY(4px);
+
+  box-shadow: 0 2px 0 #d49d28;
+}
+
+/* Stop button */
+
+.stop-button {
+  flex: 1;
+
+  color: var(--color-white);
+  background: var(--color-teal-dark);
+
+  box-shadow: 0 6px 0 #163f3d;
+}
+
+.stop-button:hover {
+  transform: translateY(-2px);
+
+  box-shadow: 0 8px 0 var(--color-brown-dark);
+}
+
+.stop-button:active {
+  transform: translateY(4px);
+
+  box-shadow: 0 2px 0 var(--color-brown-dark);
+}
+
+/* =========================================================
+   GAME OVER OVERLAY
+   ========================================================= */
+
+.game-over-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+
+  padding: 20px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: rgba(63, 36, 24, 0.55);
+
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+
+  animation: overlay-fade 0.2s ease-out;
+}
+
+@keyframes overlay-fade {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* =========================================================
+   RESULTS MODAL
+   ========================================================= */
+
+.game-results {
+  position: relative;
+
+  width: min(100%, 430px);
+  max-height: 90vh;
+
+  overflow-y: auto;
+
+  padding: 30px;
+
+  background: var(--color-soft-white);
+
+  border: 4px solid var(--color-brown);
+  border-radius: 26px;
+
+  box-shadow:
+    0 10px 0 var(--color-brown-dark),
+    0 24px 60px rgba(0, 0, 0, 0.25);
+
+  animation: modal-pop 0.22s ease-out;
+}
+
+@keyframes modal-pop {
+  from {
+    transform: translateY(15px) scale(0.96);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+
+/* Modal header */
+
+.results-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.game-results h2 {
+  margin: 0;
+
+  color: var(--color-brown-dark);
+
+  font-size: 30px;
+  font-weight: 900;
+  letter-spacing: -0.5px;
+}
+
+.modal-close-icon {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+
+  width: 38px;
+  height: 38px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: none;
+  border-radius: 50%;
+
+  color: var(--color-brown);
+  background: #f4e8d9;
+
+  cursor: pointer;
+
+  transition:
+    transform 0.12s ease,
+    background 0.12s ease;
+}
+
+.modal-close-icon:hover {
+  transform: scale(1.05);
+  background: #ead8c4;
+}
+
+.modal-close-icon:active {
+  transform: scale(0.95);
+}
+
+.results-subtitle {
+  margin: 7px 0 22px;
+
+  color: #8a6b54;
+
+  text-align: center;
+  font-size: 15px;
+}
+
+/* =========================================================
+   FINAL SCORE
+   ========================================================= */
+
+.final-score {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  padding: 18px;
+
+  background: #fff4c9;
+
+  border-radius: var(--radius-medium);
+}
+
+.final-score span,
+.best-score span,
+.performance span {
+  color: #94623e;
+
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+.final-score strong {
+  margin-top: 5px;
+
+  color: var(--color-brown-dark);
+
+  font-size: 58px;
+  line-height: 1;
+  font-weight: 900;
+}
+
+/* =========================================================
+   BEST SCORE
+   ========================================================= */
+
+.best-score {
+  margin-top: 12px;
+  padding: 14px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  background: #e6f5d7;
+
+  border-radius: var(--radius-small);
+}
+
+.best-score strong {
+  margin-top: 4px;
+
+  color: var(--color-brown-dark);
+
+  font-size: 25px;
+  font-weight: 900;
+}
+
+/* =========================================================
+   RESULTS STATISTICS
+   ========================================================= */
+
+.results-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+
+  margin-top: 12px;
+}
+
+.result-stat {
+  padding: 15px;
+
+  text-align: center;
+
+  background: var(--color-soft-gray);
+
+  border-radius: var(--radius-small);
+}
+
+.result-stat span {
+  display: block;
+
+  color: #806652;
+
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.result-stat strong {
+  display: block;
+
+  margin-top: 5px;
+
+  color: var(--color-brown-dark);
+
+  font-size: 25px;
+  font-weight: 900;
+}
+
+/* =========================================================
+   PERFORMANCE
+   ========================================================= */
+
+.performance {
+  margin-top: 14px;
+  padding: 15px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  background: #f8e1d0;
+
+  border-radius: var(--radius-small);
+}
+
+.performance strong {
+  margin-top: 5px;
+
+  color: var(--color-brown-dark);
+
+  font-size: 23px;
+  font-weight: 900;
+}
+
+/* =========================================================
+   MODAL ACTIONS
+   ========================================================= */
+
+.results-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  margin-top: 20px;
+}
+
+.results-actions .start-button,
+.results-actions .close-button {
+  width: 100%;
+}
+
+.close-button {
+  color: var(--color-brown-dark);
+  background: #eadfce;
+
+  box-shadow: 0 5px 0 #c8b79e;
+}
+
+.close-button:hover {
+  transform: translateY(-2px);
+
+  background: #e4d5c0;
+
+  box-shadow: 0 7px 0 #c8b79e;
+}
+
+.close-button:active {
+  transform: translateY(3px);
+
+  box-shadow: 0 2px 0 #c8b79e;
+}
+
+/* =========================================================
+   ACCESSIBILITY
+   ========================================================= */
+
+button:focus-visible {
+  outline: 4px solid rgba(61, 132, 255, 0.45);
+  outline-offset: 3px;
+}
+
+/* =========================================================
+   RESPONSIVE DESIGN
+   ========================================================= */
+
+@media (max-width: 600px) {
+  .game {
+    padding: 28px 14px 40px;
+  }
+
+  .game-header {
+    margin-bottom: 20px;
+  }
+
+  .game-title h1 {
+    font-size: 34px;
+  }
+
+  .title-icon {
+    width: 42px;
+    height: 42px;
+  }
+
+  .game-header p {
+    font-size: 14px;
+  }
+
+  /* Information cards */
+
+  .game-info {
+    width: 94vw;
+    gap: 8px;
+  }
+
+  .info-card {
+    min-height: 82px;
+    padding: 12px 8px;
+  }
+
+  .info-label {
+    justify-content: center;
+    font-size: 11px;
+  }
+
+  .info-card strong {
+    justify-content: center;
+    font-size: 27px;
+  }
+
+  /* Game board */
+
+  .game-board {
+    width: 94vw;
+
+    padding: 18px;
+    gap: 12px;
+
+    border-width: 4px;
+    border-radius: 23px;
+  }
+
+  .hole {
+    border-width: 4px;
+
+    /*
+     * Phones do not have a mouse cursor.
+     * Use the normal pointer and remove the tap highlight.
+     */
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Buttons */
+
+  .game-controls {
+    width: 94vw;
+  }
+
+  .start-button,
+  .pause-button,
+  .stop-button {
+    min-height: 54px;
+    font-size: 14px;
+  }
+
+  /* Results modal */
+
+  .game-results {
+    width: 94%;
+    padding: 25px 20px;
+  }
+
+  .game-results h2 {
+    font-size: 26px;
+  }
+}
+
+@media (max-width: 380px) {
+  .game-info {
+    grid-template-columns: 1fr;
+  }
+
+  .info-card {
+    min-height: 70px;
+  }
+
+  .game-board {
+    padding: 14px;
+    gap: 9px;
+  }
+
+  .game-controls {
+    flex-direction: column;
+  }
+
+  .pause-button,
+  .stop-button {
+    flex: none;
+    width: 100%;
+  }
+}
